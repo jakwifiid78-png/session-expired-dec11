@@ -1,21 +1,25 @@
-"""Your Session Has Expired — make.fun entry.
+"""Session-expired one-liner for make.fun.
 
-Writes the one-line entry to /output/entry.txt for judging.
+The entry text lives in ENTRY below; running this file writes it
+verbatim to /output/entry.txt, creating the folder if needed.
 """
 
 import os
 
 ENTRY = (
-    "Session expired: for your security, we deleted your unsaved work "
-    "and will now confirm it's really you by making you redo it."
+    "Session expired: for your security, we deleted your unsaved "
+    "work and will now confirm it's really you by making you redo it."
 )
 
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = OUTPUT_DIR + "/entry.txt"
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
+
+def write_entry():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as out:
+        out.write(ENTRY)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
