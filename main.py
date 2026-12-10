@@ -1,4 +1,7 @@
-"""Write the make.fun entry line to /output/entry.txt (session expired)."""
+"""Your Session Has Expired — make.fun entry.
+
+Writes the one-line entry to /output/entry.txt for judging.
+"""
 
 import os
 
@@ -10,8 +13,9 @@ ENTRY = (
 
 def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
 
 
-main()
+if __name__ == "__main__":
+    main()
