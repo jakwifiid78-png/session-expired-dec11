@@ -1,4 +1,4 @@
-"""Write the make.fun entry line to /output/entry.txt."""
+"""Write the make.fun entry line to /output/entry.txt (session expired)."""
 
 import os
 
